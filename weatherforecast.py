@@ -1,9 +1,3 @@
-
-# ==========================================
-# WEATHER TEMPERATURE FORECASTING
-# LSTM + ATTENTION PROJECT
-# ==========================================
-
 import requests
 import pandas as pd
 import numpy as np
@@ -27,10 +21,7 @@ st.set_page_config(
     page_icon="🌤️",
     layout="wide"
 )
-# ==========================================
 # STEP 1: PROJECT SETTINGS
-# ==========================================
-
 LATITUDE = 28.6139
 LONGITUDE = 77.2090
 
@@ -52,10 +43,7 @@ MODELS_FOLDER.mkdir(exist_ok=True)
 FILE_PATH = DATASET_FOLDER / "weather_data.csv"
 
 
-# ==========================================
 # STEP 2: DOWNLOAD WEATHER DATA
-# ==========================================
-
 def download_weather_data():
 
     API_URL = "https://archive-api.open-meteo.com/v1/archive"
@@ -108,10 +96,7 @@ def download_weather_data():
     return df
 
 
-# ==========================================
 # STEP 3: EXPLORATORY DATA ANALYSIS
-# ==========================================
-
 def perform_eda(df):
 
     print("\n========== DATASET ANALYSIS ==========")
@@ -152,10 +137,7 @@ def perform_eda(df):
     print("\nHistorical graph saved successfully!")
 
 
-# ==========================================
 # STEP 4: DATA PREPROCESSING FOR LSTM
-# ==========================================
-
 def preprocess_data(df):
 
     temperature_data = df[["temperature"]].values
@@ -229,10 +211,7 @@ def preprocess_data(df):
 
     return X_train, y_train, X_test, y_test, scaler
 
-# ==========================================
 # STEP 6: BUILD LSTM + ATTENTION MODEL
-# ==========================================
-
 import tensorflow as tf
 
 from tensorflow.keras.models import Model
@@ -303,9 +282,7 @@ def build_model():
     return model
 
 
-# ==========================================
 # STEP 5: MAIN EXECUTION
-# ==========================================
 def show_dashboard():
 
     st.title("🌤️ Delhi Weather Temperature Forecasting")
@@ -400,10 +377,7 @@ if __name__ == "__main__" and not st.runtime.exists():
 
 
 
-        # ==========================================
         # STEP 8: MODEL EVALUATION
-        # ==========================================
-
         print("\n========== MODEL EVALUATION ==========")
 
         # Predict test data
@@ -496,10 +470,7 @@ if __name__ == "__main__" and not st.runtime.exists():
         print("\nTrained model saved successfully!")
 
 
-        # ==========================================
         # STEP 9: 7-DAY TEMPERATURE FORECAST
-        # ==========================================
-
         print("\n========== 7-DAY WEATHER FORECAST ==========")
 
         # Get last 30 days temperature
